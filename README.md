@@ -1,42 +1,29 @@
-# cf-topic-finder
+# Codeforces Topic Finder (Rust desktop app)
 
-Mövzu qeydlərini (PDF) yüklə, çətinlik aralığını seç, Codeforces-dan həmin mövzuya uyğun məsələləri al.
+Open your notes (PDF / txt / md), pick a rating range, and get Codeforces problems on the same topics.
 
-## Quraşdırma
+## Features
+- Detects topics in your notes (EN / AZ / RU keywords) and pre-selects the top ones
+- Tag checkboxes, rating range, number of problems
+- Optional Codeforces handle: hides problems you already solved
+- Clickable problem links, copy as Markdown, save as `.md`
+- Problem list cached for 24 hours
+
+## Download (Windows)
+Get the latest installer or portable zip from the
+[Releases page](https://github.com/H1ck3rL0rd/CodeforcesProblemFinder/releases/latest).
+
+## Build from source
+Install Rust from https://rustup.rs, then:
 
 ```bash
-git clone <repo-linkin>
-cd cf-topic-finder
-pip install -r requirements.txt
+cargo run --release
 ```
 
-Python 3.8+ lazımdır.
+The binary is `target/release/cf-topic-finder` (`.exe` on Windows).
 
-## İstifadə
+On Linux you may need: `sudo apt install libgtk-3-dev libxkbcommon-dev libwayland-dev`.
 
-```bash
-# PDF-dən mövzunu avtomatik tap, 800-1200 arası 10 məsələ ver
-python cf_finder.py notes.pdf --min 800 --max 1200 --count 10
-
-# Tag-ları özün seç
-python cf_finder.py --tags "binary search" "two pointers" --min 1100 --max 1500
-
-# Artıq həll etdiklərini çıxar və nəticəni fayla yaz
-python cf_finder.py notes.pdf --handle sənin_handle --out suallar.md
-
-# Dəstəklənən tag-lar
-python cf_finder.py --list-tags
-```
-
-## Necə işləyir
-
-1. PDF-in mətni çıxarılır (`pypdf`).
-2. Mətndə hər Codeforces tag-ı üçün açar sözlər (EN/AZ/RU) sayılır, ən çox rast gələn tag-lar seçilir.
-3. Codeforces API-dən (`problemset.problems`) məsələlər çəkilir və 24 saat cache olunur.
-4. Rating aralığına və tag-lara görə süzülür, uyğunluğu çox olanlar önə çıxır.
-
-## Qeydlər
-
-- Skan olunmuş (şəkil) PDF-lərdən mətn çıxmır, belə halda `--tags` istifadə et.
-- `--top` ilə PDF-dən neçə tag götürüləcəyini dəyişə bilərsən.
-- `KEYWORDS` lüğətinə `cf_finder.py` içində öz açar sözlərini əlavə edə bilərsən.
+## Notes
+- Scanned (image-only) PDFs have no text; tick tags by hand instead.
+- Add your own keywords in `src/keywords.rs`.
