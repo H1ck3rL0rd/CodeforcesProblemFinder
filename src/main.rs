@@ -56,8 +56,8 @@ impl App {
             detected: vec![],
             selected: vec![false; KEYWORDS.len()],
             top_n: 3,
-            min_rating: 800,
-            max_rating: 1200,
+            min_rating:0,
+            max_rating:1200,
             count: 10,
             handle: String::new(),
             refresh: false,
@@ -212,8 +212,8 @@ impl eframe::App for App {
                 });
 
                 ui.separator();
-                ui.add(egui::Slider::new(&mut self.min_rating, 800..=3500).step_by(100.0).text("min rating"));
-                ui.add(egui::Slider::new(&mut self.max_rating, 800..=3500).step_by(100.0).text("max rating"));
+                ui.add(egui::Slider::new(&mut self.min_rating, 0..=3500).step_by(100.0).text("min rating"));
+                ui.add(egui::Slider::new(&mut self.max_rating, 0..=3500).step_by(100.0).text("max rating"));
                 if self.min_rating > self.max_rating {
                     self.max_rating = self.min_rating;
                 }
