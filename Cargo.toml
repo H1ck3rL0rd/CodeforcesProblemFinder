@@ -1,6 +1,6 @@
 [package]
 name = "cf-topic-finder"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Desktop app: find Codeforces problems matching the topics in your notes"
 

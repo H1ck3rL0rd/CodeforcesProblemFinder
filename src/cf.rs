@@ -189,5 +189,8 @@ pub fn search(q: &Query) -> Result<(Vec<Problem>, Option<String>), String> {
     }
     pool.shuffle(&mut rand::thread_rng());
     pool.sort_by(|a, b| b.0.cmp(&a.0)); // stable: more tag matches first, rest random
-    Ok((pool.into_iter().take(q.count).map(|(_, p)| p).collect(), warning))
+    let mut picked: Vec<Problem> = pool.into_iter().take(q.count).map(|(_, p)| p).collect();
+    // Show easiest first; ties go to the problem more people have solved.
+    picked.sort_by(|a, b| a.rating.cmp(&b.rating).then(b.solved.cmp(&a.solved)));
+    Ok((picked, warning))
 }
